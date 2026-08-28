@@ -1,0 +1,112 @@
+============================================================
+DATASET OVERVIEW
+============================================================
+
+1. First 5 rows:
+   MedInc  HouseAge  AveRooms  AveBedrms  ...  AveOccup  Latitude  Longitude  price
+0  8.3252      41.0  6.984127   1.023810  ...  2.555556     37.88    -122.23  4.526
+1  8.3014      21.0  6.238137   0.971880  ...  2.109842     37.86    -122.22  3.585
+2  7.2574      52.0  8.288136   1.073446  ...  2.802260     37.85    -122.24  3.521
+3  5.6431      52.0  5.817352   1.073059  ...  2.547945     37.85    -122.25  3.413
+4  3.8462      52.0  6.281853   1.081081  ...  2.181467     37.85    -122.25  3.422
+
+[5 rows x 9 columns]
+
+2. Dataset Shape: 20640 rows, 9 columns
+
+3. Data Types:
+MedInc        float64
+HouseAge      float64
+AveRooms      float64
+AveBedrms     float64
+Population    float64
+AveOccup      float64
+Latitude      float64
+Longitude     float64
+price         float64
+dtype: object
+
+4. Missing Values Analysis:
+MedInc        0
+HouseAge      0
+AveRooms      0
+AveBedrms     0
+Population    0
+AveOccup      0
+Latitude      0
+Longitude     0
+price         0
+dtype: int64
+
+5. Duplicate Analysis:
+Number of duplicate rows: 0
+
+6. Descriptive Statistics:
+             MedInc      HouseAge  ...     Longitude         price
+count  20640.000000  20640.000000  ...  20640.000000  20640.000000
+mean       3.870671     28.639486  ...   -119.569704      2.068558
+std        1.899822     12.585558  ...      2.003532      1.153956
+min        0.499900      1.000000  ...   -124.350000      0.149990
+25%        2.563400     18.000000  ...   -121.800000      1.196000
+50%        3.534800     29.000000  ...   -118.490000      1.797000
+75%        4.743250     37.000000  ...   -118.010000      2.647250
+max       15.000100     52.000000  ...   -114.310000      5.000010
+
+[8 rows x 9 columns]
+
+No categorical features to encode.
+
+Using 'price' as the target variable.
+
+Selected 'MedInc' for Simple Linear Regression due to highest absolute correlation (0.6881).
+
+============================================================
+SIMPLE LINEAR REGRESSION (Feature: MedInc)
+============================================================
+MAE: 0.6299
+MSE: 0.7091
+R²:  0.4589
+
+============================================================
+MULTIPLE LINEAR REGRESSION
+============================================================
+MAE: 0.5332
+MSE: 0.5559
+R²:  0.5758
+
+Coefficient Interpretation:
+Intercept: -37.0233
+   Feature  Coefficient
+ AveBedrms     0.783145
+    MedInc     0.448675
+  HouseAge     0.009724
+Population    -0.000002
+  AveOccup    -0.003526
+  AveRooms    -0.123323
+  Latitude    -0.419792
+ Longitude    -0.433708
+
+============================================================
+MULTICOLLINEARITY ANALYSIS
+============================================================
+
+Variance Inflation Factor (VIF):
+   Feature      VIF
+  Latitude 9.297624
+ Longitude 8.962263
+  AveRooms 8.342786
+ AveBedrms 6.994995
+    MedInc 2.501295
+  HouseAge 1.241254
+Population 1.138125
+  AveOccup 1.008324
+
+============================================================
+MODEL COMPARISON
+============================================================
+| Model                      |        MAE |        MSE |         R² |
+| -------------------------- | ---------- | ---------- | ---------- |
+| Simple Linear Regression   |     0.6299 |     0.7091 |     0.4589 |
+| Multiple Linear Regression |     0.5332 |     0.5559 |     0.5758 |
+
+Project execution complete. Check the 'output' directory for visualizations.
